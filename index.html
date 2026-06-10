@@ -695,6 +695,60 @@
   }
   .barra-mobile svg{width:20px;height:20px}
 
+  /* --------- FAB (botão flutuante WhatsApp) --------- */
+  .fab-whats{
+    position:fixed;
+    bottom:28px;right:28px;
+    width:64px;height:64px;
+    border-radius:50%;
+    background:var(--whats);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:70;
+    box-shadow:
+      0 10px 30px rgba(0,0,0,.35),
+      0 0 0 0 rgba(37,211,102,.55);
+    transition:transform .2s ease, background .2s ease;
+    animation:fabPulse 2.6s ease-out infinite;
+  }
+  .fab-whats:hover{
+    transform:translateY(-2px) scale(1.05);
+    background:#1ec25a;
+  }
+  .fab-whats svg{width:30px;height:30px}
+  .fab-whats::after{
+    content:"Fala com a gente";
+    position:absolute;
+    right:78px;
+    top:50%;
+    transform:translateY(-50%) translateX(8px);
+    background:#0D0D0D;
+    color:#fff;
+    font-size:13px;
+    font-weight:600;
+    padding:9px 14px;
+    border-radius:var(--r-tags);
+    white-space:nowrap;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+    border:1px solid var(--mist);
+  }
+  .fab-whats:hover::after{
+    opacity:1;
+    transform:translateY(-50%) translateX(0);
+  }
+  @keyframes fabPulse{
+    0%   {box-shadow:0 10px 30px rgba(0,0,0,.35), 0 0 0 0 rgba(37,211,102,.6)}
+    70%  {box-shadow:0 10px 30px rgba(0,0,0,.35), 0 0 0 18px rgba(37,211,102,0)}
+    100% {box-shadow:0 10px 30px rgba(0,0,0,.35), 0 0 0 0 rgba(37,211,102,0)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .fab-whats{animation:none}
+  }
+
   /* =========================================================
      SECTION LIGHT (dobras claras)
      ========================================================= */
@@ -811,6 +865,7 @@
     .faq-item .resposta{padding:0 20px 22px;font-size:14.5px}
     footer{padding:60px 0 110px}
     .barra-mobile{display:flex}
+    .fab-whats{display:none}
     .display-lg{font-size:42px;letter-spacing:-.02em}
     .display{font-size:34px}
     .heading-lg{font-size:30px}
@@ -888,7 +943,7 @@
         <h1 class="display-lg">Não fique <span class="hl">na mão</span> quando a energia cair.</h1>
         <p class="lead">Conversa direta no WhatsApp, eu te ajudo a <strong>escolher a estação portátil EcoFlow certa</strong> pra sua realidade: sítio, casa ou negócio. <strong>Entrega pro Brasil todo</strong> e garantia oficial.</p>
         <div class="hero-ctas">
-          <a href="https://wa.me/55SEUNUMERO?text=Oi%20Lucas%2C%20quero%20entender%20qual%20EcoFlow%20%C3%A9%20a%20certa%20pra%20mim." class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+          <a href="https://wa.me/5533999986144?text=Ol%C3%A1%2C%20vim%20pela%20p%C3%A1gina%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." class="btn btn-primary btn-lg" target="_blank" rel="noopener">
             Falar com o Lucas
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
           </a>
@@ -956,17 +1011,17 @@
       </div>
       <div class="dor-card">
         <div class="dor-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v6"/><path d="M5 8l7-6 7 6"/><path d="M5 12h14v10H5z"/><path d="M9 22v-6h6v6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </div>
-        <h3 class="heading-sm">Bomba d'água parada</h3>
-        <p>Caixa vazia, gado sem beber, casa sem água, e o tempo passando.</p>
+        <h3 class="heading-sm">Horas no escuro sem ter o que fazer</h3>
+        <p>TV apagada, celular morrendo, criança entediada. O tempo se arrasta até a luz voltar.</p>
       </div>
       <div class="dor-card">
         <div class="dor-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12c0-4 4-7 9-7s9 3 9 7"/><path d="M3 12c0 4 4 7 9 7s9-3 9-7"/><line x1="12" y1="5" x2="12" y2="19"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
         </div>
-        <h3 class="heading-sm">Ordenha interrompida</h3>
-        <p>Vaca sofrendo, ordenhadeira parada, produção do dia indo embora.</p>
+        <h3 class="heading-sm">Comércio parando o caixa</h3>
+        <p>Máquina de cartão fora do ar, cliente sem pagar, venda indo embora pela porta.</p>
       </div>
       <div class="dor-card">
         <div class="dor-icon">
@@ -1029,7 +1084,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         </div>
         <h3 class="heading-sm">Produtor rural</h3>
-        <p>Não perde mais leite, ração ou rotina. A ordenha, a cerca e a bomba seguem trabalhando.</p>
+        <p>Freezer da carne preservado, cerca elétrica de pé, internet do escritório no ar. O sítio não para.</p>
       </div>
       <div class="praquem-card">
         <div class="praquem-icon">
@@ -1251,7 +1306,7 @@
         <h2 class="heading-lg">Você tem a EcoFlow e você tem o Lucas.</h2>
         <p>Toda estação vem com <strong>garantia oficial da EcoFlow</strong>. E pra qualquer dúvida, antes ou depois de receber, você fala direto comigo no WhatsApp. Sem call center, sem chatbot, sem enrolação.</p>
       </div>
-      <a href="https://wa.me/55SEUNUMERO?text=Oi%20Lucas%2C%20quero%20saber%20mais%20sobre%20a%20garantia%20e%20suporte." class="btn btn-primary" target="_blank" rel="noopener">
+      <a href="https://wa.me/5533999986144?text=Ol%C3%A1%2C%20vim%20pela%20p%C3%A1gina%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." class="btn btn-primary" target="_blank" rel="noopener">
         Tirar dúvida
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
       </a>
@@ -1314,7 +1369,7 @@
     <div class="cta-box reveal reveal-scale">
       <h2 class="display">Da próxima vez que cair a luz, você decide o que acontece.</h2>
       <p>Me chama no WhatsApp. Sem compromisso, sem pressão. A gente conversa, eu entendo seu caso e te indico a estação certa.</p>
-      <a href="https://wa.me/55SEUNUMERO?text=Oi%20Lucas%2C%20vim%20do%20site%20e%20quero%20uma%20esta%C3%A7%C3%A3o%20EcoFlow." class="btn btn-dark btn-lg" target="_blank" rel="noopener">
+      <a href="https://wa.me/5533999986144?text=Ol%C3%A1%2C%20vim%20pela%20p%C3%A1gina%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." class="btn btn-dark btn-lg" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2.1-.4 0-.5-.1-.2-.6-1.5-.9-2.1-.2-.5-.5-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.1 3 .1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.2z"/><path d="M20.5 3.5C18.3 1.2 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12 .1-3.2-1.2-6.2-3.4-8.3zM12 21.8c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C2 6.5 6.5 2 12 2c2.7 0 5.2 1 7.1 2.9 1.9 1.9 2.9 4.4 2.9 7.1.1 5.5-4.4 9.8-10 9.8z"/></svg>
         Falar com o Lucas agora
       </a>
@@ -1331,8 +1386,13 @@
   </div>
 </footer>
 
+<!-- ============ FAB FLUTUANTE WHATSAPP (desktop) ============ -->
+<a href="https://wa.me/5533999986144?text=Ol%C3%A1%2C%20vim%20pela%20p%C3%A1gina%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." class="fab-whats" target="_blank" rel="noopener" aria-label="Falar com o Lucas no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2.1-.4 0-.5-.1-.2-.6-1.5-.9-2.1-.2-.5-.5-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.1 3 .1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.2z"/><path d="M20.5 3.5C18.3 1.2 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12 .1-3.2-1.2-6.2-3.4-8.3zM12 21.8c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C2 6.5 6.5 2 12 2c2.7 0 5.2 1 7.1 2.9 1.9 1.9 2.9 4.4 2.9 7.1.1 5.5-4.4 9.8-10 9.8z"/></svg>
+</a>
+
 <!-- ============ BARRA MOBILE ============ -->
-<a href="https://wa.me/55SEUNUMERO?text=Oi%20Lucas%2C%20vim%20do%20site%20e%20quero%20saber%20mais." class="barra-mobile" target="_blank" rel="noopener">
+<a href="https://wa.me/5533999986144?text=Ol%C3%A1%2C%20vim%20pela%20p%C3%A1gina%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." class="barra-mobile" target="_blank" rel="noopener">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2.1-.4 0-.5-.1-.2-.6-1.5-.9-2.1-.2-.5-.5-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.1 3 .1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.2z"/><path d="M20.5 3.5C18.3 1.2 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12 .1-3.2-1.2-6.2-3.4-8.3zM12 21.8c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C2 6.5 6.5 2 12 2c2.7 0 5.2 1 7.1 2.9 1.9 1.9 2.9 4.4 2.9 7.1.1 5.5-4.4 9.8-10 9.8z"/></svg>
   Falar no WhatsApp
 </a>
