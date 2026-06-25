@@ -1435,6 +1435,13 @@ src="https://www.facebook.com/tr?id=2122615291625557&ev=PageView&noscript=1"
       }
     });
   });
+
+  // Meta Pixel: track Lead em todo clique de WhatsApp
+  document.querySelectorAll('a[href*="wa.me"]').forEach(link=>{
+    link.addEventListener('click',()=>{
+      if(typeof fbq==='function') fbq('track','Lead');
+    });
+  });
 </script>
 </body>
 </html>
